@@ -1,5 +1,5 @@
 import { serviceItems } from "../data/services"
-import { Modal } from "../ui/Modal"
+import { Modal } from "./Modal"
 import { useServices } from "../hooks/useServices"
 
 

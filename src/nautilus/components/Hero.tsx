@@ -1,4 +1,5 @@
 import { CiCalendar } from "react-icons/ci"
+import { Link } from "react-router"
 
 export const Hero = () => {
     return <section className="bg-linear-to-b from-[#EEF5F8] to-[#D1EAF1] pb-22 pt-16 2xl:pt-22 relative md:flex md:justify-center">
@@ -10,10 +11,14 @@ export const Hero = () => {
                 En Nautilus realizamos prestaciones de otorrinolaringología a domicilio,
                 enfocadas en el área auditiva y vestibular
             </p>
-            <button className="mt-8 bg-[#1DA1B3] text-white px-6 py-4 rounded-xl flex items-center gap-2 shadow-md hover:opacity-90 transition justify-center 2xl:w-92 2xl:mx-auto cursor-pointer">
+            <Link
+                to={'/agendar'}
+                className="mt-8 bg-[#1DA1B3] text-white px-6 py-4 rounded-xl flex items-center gap-2 shadow-md hover:opacity-90 transition justify-center 2xl:w-92 2xl:mx-auto cursor-pointer"
+            >
                 <CiCalendar className="text-2xl 2xl:text-3xl xl:text-bold" />
                 <p className="xl:font-bold 2xl:text-xl">Agendar Cita a Domicilio</p>
-            </button>
+            </Link>
+
         </div>
 
         <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none ">
