@@ -11,7 +11,7 @@ export const Modal = ({ closeModal, serviceSelected }: ModalProps) => {
     return createPortal(
         <div
             onClick={closeModal}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-999"
         >
             <div
                 onClick={(e) => e.stopPropagation()}

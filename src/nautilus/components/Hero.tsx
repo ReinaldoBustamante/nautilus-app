@@ -1,8 +1,10 @@
 import { CiCalendar } from "react-icons/ci"
 import { Link } from "react-router"
+import { useSection } from "../context/Section.context"
 
 export const Hero = () => {
-    return <section className="bg-linear-to-b from-[#EEF5F8] to-[#D1EAF1] pb-22 pt-16 2xl:pt-22 relative md:flex md:justify-center">
+    const {homeRef} = useSection()
+    return <section className="bg-linear-to-b from-[#EEF5F8] to-[#D1EAF1] pb-22 pt-16 2xl:pt-22 relative md:flex md:justify-center" ref={homeRef}>
         <div className="px-6 md:px-16 max-w-xl 2xl:max-w-5xl md:grid md:text-center pb-8 2xl:pb-24">
             <h1 className="text-4xl md:text-5xl 2xl:text-8xl font-bold text-[#24364B] leading-tight">
                 Tu bienestar es nuestra prioridad

@@ -1,8 +1,7 @@
 import { aboutItems } from "../data/aboutItems"
 
 export const About = () => {
-
-    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center">
+    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center" >
         <h2 className="text-2xl font-bold 2xl:text-4xl text-[#172A45]">¿Que ofrece Nautilus?</h2>
         <p className="text-lg leading-relaxed text-gray-700 2xl:text-2xl">
             Porque entendemos lo incapacitante que puede ser no escuchar bien o vivir con vértigo.

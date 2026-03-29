@@ -1,14 +1,15 @@
 import { serviceItems } from "../data/services"
 import { Modal } from "./Modal"
 import { useServices } from "../hooks/useServices"
+import { useSection } from "../context/Section.context"
 
 
 export const Services = () => {
 
     const { isOpen, serviceSelected, closeModal, selectService, openModal } = useServices()
+    const { serviceRef } = useSection()
 
-
-    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center">
+    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center" ref={serviceRef}>
         <h2 className="text-2xl font-bold 2xl:text-4xl text-[#172A45] ">Nuestro Servicios</h2>
         <p className="text-lg leading-relaxed text-gray-700 2xl:text-2xl">Ofrecemos una amplia gama de prestaciones a domicilio para cuidar tu salud auditiva y vestibular.</p>
         <div className="grid md:grid-cols-2 2xl:grid-cols-2 gap-8">
