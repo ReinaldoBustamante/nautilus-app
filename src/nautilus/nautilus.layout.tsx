@@ -4,6 +4,7 @@ import { Footer } from "./ui/Footer"
 import { SectionsContext } from "./context/Section.context"
 import { useEffect, useRef, useState } from "react"
 import { MobileMenuContext } from "./context/MobileMenu.context"
+import { ScrollToTop } from "../app/ScrollToTop"
 
 export const NautilusLayout = () => {
     const homeRef = useRef<HTMLDivElement>(null)
@@ -74,6 +75,7 @@ export const NautilusLayout = () => {
         <MobileMenuContext.Provider value={{ isOpen, openMenu, closeMenu }}>
             <Header />
             <div className="pt-26 lg:pt-30">
+                <ScrollToTop />
                 <Outlet />
             </div>
         </MobileMenuContext.Provider>

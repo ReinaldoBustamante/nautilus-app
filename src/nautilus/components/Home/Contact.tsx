@@ -1,5 +1,5 @@
-import { useSection } from "../context/Section.context"
-import { contactItems } from "../data/contacts"
+import { useSection } from "../../context/Section.context"
+import { contactItems } from "../../data/contacts"
 
 export const Contact = () => {
     const { contactRef } = useSection()

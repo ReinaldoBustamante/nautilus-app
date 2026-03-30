@@ -1,4 +1,4 @@
-import { aboutItems } from "../data/aboutItems"
+import { aboutItems } from "../../data/aboutItems"
 
 export const About = () => {
     return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center" >

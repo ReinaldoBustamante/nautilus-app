@@ -1,8 +1,8 @@
-import { About } from "../components/About";
-import { Contact } from "../components/Contact";
-import { Hero } from "../components/Hero";
-import { HowToWork } from "../components/HowToWork";
-import { Services } from "../components/Services";
+import { About } from "../components/Home/About";
+import { Contact } from "../components/Home/Contact";
+import { Hero } from "../components/Home/Hero";
+import { HowToWork } from "../components/Home/HowToWork";
+import { Services } from "../components/Home/Services";
 
 export const HomePage = () => {
 

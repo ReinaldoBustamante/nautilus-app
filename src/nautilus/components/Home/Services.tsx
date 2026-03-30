@@ -1,7 +1,7 @@
-import { serviceItems } from "../data/services"
+import { serviceItems } from "../../data/services"
 import { Modal } from "./Modal"
-import { useServices } from "../hooks/useServices"
-import { useSection } from "../context/Section.context"
+import { useServices } from "../../hooks/useServices"
+import { useSection } from "../../context/Section.context"
 
 
 export const Services = () => {

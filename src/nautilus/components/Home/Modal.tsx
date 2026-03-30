@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import type { ServiceType } from "../types/Service.type"
+import type { ServiceType } from "../../types/Service.type"
 import { createPortal } from "react-dom"
 
 interface ModalProps {

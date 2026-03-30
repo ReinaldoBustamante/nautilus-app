@@ -1,6 +1,6 @@
 import { CiCalendar } from "react-icons/ci"
 import { Link } from "react-router"
-import { useSection } from "../context/Section.context"
+import { useSection } from "../../context/Section.context"
 
 export const Hero = () => {
     const {homeRef} = useSection()
