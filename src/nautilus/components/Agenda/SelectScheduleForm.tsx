@@ -1,0 +1,54 @@
+import { useQuery } from "@tanstack/react-query"
+
+export const SelectScheduleForm = ({ watch, setValue }: any) => {
+
+    const { data: schedules } = useQuery({
+        queryKey: ['schedules'],
+        queryFn: () => fetch('http://localhost:3000/doctors/3e2f0bda-15c5-4481-9846-44f93f57a94a/schedules').then(r => r.json()),
+    })
+    const { data: occupiedSchedules } = useQuery({
+        queryKey: ['occupied-schedules'],
+        queryFn: () => fetch('http://localhost:3000/doctors/3e2f0bda-15c5-4481-9846-44f93f57a94a/occupied-schedules').then(r => r.json()),
+        
+    })
+
+    const dateSelected = watch('dateSelected')
+    const scheduleSelected = watch('scheduleSelected')
+
+    const a: Record<string, string[]> = {};
+
+    occupiedSchedules?.forEach((schedule: any) => {
+        const [date, time] = schedule.appointment_date.slice(0, 16).split('T');
+
+        if (!a[date]) {
+            a[date] = [];
+        }
+
+        a[date].push(time);
+    });
+
+    const schedulesFiltered = (schedules && dateSelected) ? schedules.filter((schedule: any) => {
+        const [year, month, day] = dateSelected.split('-').map(Number);
+        const date = new Date(year, month - 1, day);
+        const dayOfWeek = date.getDay();
+        return Number(schedule.day_of_week) === dayOfWeek && !a[dateSelected]?.some(c => c == schedule.start_time) 
+    }) : [];
+
+    return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-3">
+        <h2 className="text-lg font-semibold">Selecciona un horario</h2>
+        <p className="text-gray-700">Horarios disponibles para tu cita</p>
+        {
+            dateSelected
+                ? schedulesFiltered?.map((schedule: any) => {
+                    return <div
+                        key={schedule.id}
+                        className={`py-3 text-lg rounded-md border-2 border-gray-200 ${scheduleSelected === schedule.start_time && 'bg-[#1DA1B3] text-white'}`}
+                        onClick={() => setValue("scheduleSelected", schedule.start_time)}
+                    >
+                        <p className="text-center">{schedule.start_time} - {schedule.end_time}</p>
+                    </div>
+                })
+                : <p>Selecione una fecha</p>
+        }
+    </div>
+}

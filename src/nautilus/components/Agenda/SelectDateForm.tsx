@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { GrNext, GrPrevious } from "react-icons/gr"
 
-export const SelectDateForm = () => {
+export const SelectDateForm = ({ setValue, watch }: any) => {
 
     const [dates, setDates] = useState<{ year: string, month: string, day: string, dayOfWeek: number }[]>()
     const [page, setPage] = useState<number>(1)
@@ -29,7 +29,7 @@ export const SelectDateForm = () => {
     }
 
     const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
-
+    const dayNames = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"]
     useEffect(() => {
         const dates = getDates(page)
         setDates(dates)
@@ -41,14 +41,26 @@ export const SelectDateForm = () => {
         <h2 className="text-lg font-semibold">Seleccione una fecha</h2>
         <p className="text-gray-700">Elige el dia que prefieras</p>
         <div className="flex gap-2 justify-between items-center mt-2">
-            <GrPrevious onClick={() => { if (page > 1) setPage(page - 1) }} className="text-xl"/>
+            <GrPrevious onClick={() => { if (page > 1) setPage(page - 1) }} className="text-xl" />
             <p>{monthNames[Number(dates?.at(-1)?.month)]} {dates?.at(-1)?.year}</p>
-            <GrNext onClick={() => { if (page < totalPages) setPage(page + 1) }} className="text-xl"/>
+            <GrNext onClick={() => { if (page < totalPages) setPage(page + 1) }} className="text-xl" />
         </div>
         <div className="flex gap-2">
             {
                 dates?.map(date => {
-                    return <p key={`${date.day}-${date.month}-${date.year}`} className="text-center px-2 py-6 border-2 border-gray-200 flex-1 rounded-md">{date.day}</p>
+                    const dateCompose = `${date.year}-${(Number(date.month) + 1).toString().padStart(2, '0')}-${date.day}`
+                    return <div
+                        key={`${date.day}-${date.month}-${date.year}`}
+                        className={`text-center px-2 py-4 border-2 border-gray-200 flex-1 rounded-md ${dateCompose === watch("dateSelected") && 'bg-[#1DA1B3] border-[#1DA1B3] text-white'}`}
+                        onClick={() => {
+                            setValue("scheduleSelected", "")
+                            setValue("dateSelected", dateCompose)
+                        }}
+                    >
+                        <p>{dayNames[date.dayOfWeek]}</p>
+                        <p className="text-2xl font-semibold">{date.day}</p>
+                    
+                    </div>
                 })
             }
         </div>
