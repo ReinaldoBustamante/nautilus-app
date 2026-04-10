@@ -15,7 +15,10 @@ export const SelectServiceForm = ({ register }: any) => {
     })
 
     return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-3">
-        <h2 className="text-lg font-semibold">Seleccione un servicio</h2>
+        <div className="flex gap-2">
+            <span className="bg-[#1DA1B3] w-7 h-7 rounded-full text-center text-white flex items-center justify-center font-semibold">1</span>
+            <h2 className="text-lg font-semibold">Seleccione un servicio</h2>
+        </div>
         <p className="text-gray-700">Elige el tipo de atencion que necesitas</p>
         {
             isPending

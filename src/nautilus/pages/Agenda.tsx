@@ -5,6 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { userSchema } from "../agendaForm.schema";
 import { SelectScheduleForm } from "../components/Agenda/SelectScheduleForm";
 import { ContactForm } from "../components/Agenda/ContactForm";
+import { ResumeAgenda } from "../components/Agenda/ResumeAgenda";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 
 
 export const Agenda = () => {
@@ -18,15 +21,57 @@ export const Agenda = () => {
         formState: { errors },
     } = useForm({
         resolver: zodResolver(userSchema),
+        mode: "onChange"
+    });
+
+    const { data: doctors, isPending } = useQuery({
+        queryKey: ['doctors'],
+        queryFn: () => fetch('http://localhost:3000/doctors').then(r => r.json()),
+    })
+
+    const createAppointment = async (data: any) => {
+        const res = await fetch("http://localhost:3000/appointments", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        });
+
+        if (!res.ok) {
+            throw new Error("Error al crear la cita");
+        }
+
+        return res.json();
+    };
+
+    const navigate = useNavigate()
+
+    const { mutate, isPending: isCreating } = useMutation({
+        mutationFn: createAppointment,
+        onSuccess: () => {
+            navigate('/agendar/confirmation')
+        },
+        onError: () => {
+            navigate('/agendar/error')  
+        },
     });
 
     const onSubmit = (data: any) => {
-        console.log({
-            ...data,
-            rut: data.rut.split('.').join('')
+        mutate({
+            doctor_id: doctors[0].id,
+            patient_name: data.name,
+            patient_rut: data.rut.split('.').join('').split('-').join(''),
+            patient_email: data.email,
+            service_id: data.service,
+            notes: data.notes.toLowerCase(),
+            address_snapshot: data.address,
+            phone_snapshot: data.phone_number,
+            appointment_date: `${data.dateSelected}T${data.scheduleSelected}:00Z`,
+            status: 'PENDING',
+            doctor_comment: "",
         });
     };
-
 
     return <div className="py-8 px-4 flex flex-col gap-6">
         <div className="text-center grid gap-3">
@@ -38,27 +83,7 @@ export const Agenda = () => {
             <SelectDateForm setValue={setValue} watch={watch} />
             <SelectScheduleForm setValue={setValue} watch={watch} />
             <ContactForm register={register} errors={errors} />
-            <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-3">
-                <h2 className="text-lg font-semibold">Resumen de tu cita</h2>
-                <div className="flex flex-col bg-[#F8FAFA] px-4 py-2 rounded-xl">
-                    <p className="text-gray-500 text-sm">Fecha</p>
-                    <p className="text-lg text-gray-500 font-semibold">{watch('dateSelected')}</p>
-                </div>
-                <div className="flex flex-col bg-[#F8FAFA] px-4 py-2 rounded-xl">
-                    <p className="text-gray-500 text-sm">Horario</p>
-                    <p className="text-lg text-gray-500 font-semibold">{watch('scheduleSelected')} hrs</p>
-                </div>
-                <div className="flex flex-col bg-[#F8FAFA] px-4 py-2 rounded-xl">
-                    <p className="text-gray-500 text-sm">Paciente</p>
-                    <p className="text-lg text-gray-500 font-semibold">{watch('name')}</p>
-                    <p className="text-gray-500 text-sm font-semibold">{watch('rut')}</p>
-                    <p className="text-gray-500 text-sm font-semibold">{watch('email')}</p>
-                    <p className="text-gray-500 text-sm font-semibold">+56 9 {watch('phone_number')}</p>
-                    <p className="text-gray-500 text-sm font-semibold">Valdivia, {watch('address')}</p>
-                </div>
-                <button type="submit" className="bg-[#1DA1B3] px-3 py-2 rounded-md text-white font-bold">Agendar Cita</button>
-            </div>
-            
+            <ResumeAgenda watch={watch} isPending={isPending} />
         </form>
     </div>
 }
