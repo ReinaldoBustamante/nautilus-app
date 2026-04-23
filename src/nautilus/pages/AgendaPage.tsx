@@ -11,8 +11,6 @@ import { useNavigate } from "react-router";
 
 
 export const Agenda = () => {
-
-
     const {
         register,
         handleSubmit,
@@ -53,7 +51,7 @@ export const Agenda = () => {
             navigate('/agendar/confirmation')
         },
         onError: () => {
-            navigate('/agendar/error')  
+            navigate('/agendar/error')
         },
     });
 
@@ -73,17 +71,28 @@ export const Agenda = () => {
         });
     };
 
-    return <div className="py-8 px-4 flex flex-col gap-6">
+    return <div className="py-8 px-4 flex flex-col gap-6 xl:px-32">
         <div className="text-center grid gap-3">
             <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-[#24364B] leading-tight">Agenda tu <span className="text-[#1DA1B3]">cita</span></h1>
             <p className="text-gray-700 text-lg">Selecciona fecha, horario y completa tus datos</p>
         </div>
-        <form action="" className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
-            <SelectServiceForm register={register} />
-            <SelectDateForm setValue={setValue} watch={watch} />
-            <SelectScheduleForm setValue={setValue} watch={watch} />
-            <ContactForm register={register} errors={errors} />
-            <ResumeAgenda watch={watch} isPending={isPending} />
+        <form
+            action=""
+            className="grid gap-6 lg:grid-cols-12 items-start"
+            onSubmit={handleSubmit(onSubmit)}
+        >
+            {/* Formulario: ocupa 8 de 12 columnas en pantallas grandes */}
+            <div className="grid gap-4 lg:col-span-7">
+                <SelectServiceForm register={register} />
+                <SelectDateForm setValue={setValue} watch={watch} />
+                <SelectScheduleForm setValue={setValue} watch={watch} />
+                <ContactForm register={register} errors={errors} />
+            </div>
+
+            {/* Resumen: ocupa las 4 columnas restantes y se mantiene pequeño */}
+            <div className="lg:col-span-5">
+                <ResumeAgenda watch={watch} isPending={isPending} />
+            </div>
         </form>
     </div>
 }

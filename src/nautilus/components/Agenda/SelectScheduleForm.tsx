@@ -1,19 +1,24 @@
 import { useQuery } from "@tanstack/react-query"
-import { div } from "framer-motion/client"
+
 import { IoAlertCircleOutline } from "react-icons/io5"
 
 export const SelectScheduleForm = ({ watch, setValue }: any) => {
 
+    const { data: doctors } = useQuery({
+        queryKey: ['doctors'],
+        queryFn: () => fetch('http://localhost:3000/doctors').then(r => r.json()),
+    })
+    const id = doctors ? doctors[0].id : ''
     const { data: schedules } = useQuery({
         queryKey: ['schedules'],
-        queryFn: () => fetch('http://localhost:3000/doctors/3e2f0bda-15c5-4481-9846-44f93f57a94a/schedules').then(r => r.json()),
+        queryFn: () => fetch(`http://localhost:3000/doctors/${id}/schedules`).then(r => r.json()),
+        enabled: !!id
     })
     const { data: occupiedSchedules } = useQuery({
         queryKey: ['occupied-schedules'],
-        queryFn: () => fetch('http://localhost:3000/doctors/3e2f0bda-15c5-4481-9846-44f93f57a94a/occupied-schedules').then(r => r.json()),
-
+        queryFn: () => fetch(`http://localhost:3000/doctors/${id}/occupied-schedules`).then(r => r.json()),
+        enabled: !!id
     })
-
     const dateSelected = watch('dateSelected')
     const scheduleSelected = watch('scheduleSelected')
 

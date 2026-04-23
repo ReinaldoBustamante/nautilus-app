@@ -73,12 +73,15 @@ export const NautilusLayout = () => {
 
     return <SectionsContext.Provider value={{ homeRef, serviceRef, contactRef, sectionSelected, selectSection }}>
         <MobileMenuContext.Provider value={{ isOpen, openMenu, closeMenu }}>
-            <Header />
-            <div className="pt-26 lg:pt-30">
-                <ScrollToTop />
-                <Outlet />
+            <div className="min-h-screen flex flex-col">
+                <Header />
+                <div className="pt-26 lg:pt-30 flex-1">
+                    <ScrollToTop />
+                    <Outlet />
+                </div>
+                <Footer />
             </div>
+
         </MobileMenuContext.Provider>
-        <Footer />
     </SectionsContext.Provider>
 }

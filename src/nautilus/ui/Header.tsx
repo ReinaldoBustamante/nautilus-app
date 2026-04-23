@@ -1,6 +1,6 @@
 import { AiOutlineMenu } from "react-icons/ai";
 import { RxEnter } from "react-icons/rx";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useSection } from "../context/Section.context";
 import { useMobileMenu } from "../context/MobileMenu.context";
 import { IoMdClose } from "react-icons/io";
@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from "framer-motion";
 export const Header = () => {
     const { sectionSelected } = useSection()
     const { isOpen, openMenu, closeMenu } = useMobileMenu()
-
+    const navigate = useNavigate()
     return <>
         <header className="grid grid-cols-2 lg:grid-cols-3 items-center px-4 py-6 md:px-8 lg:px-16 xl:px-32 shadow-sm bg-[#FAFBFC] fixed z-999 w-full">
             <div className="flex items-center">
@@ -42,7 +42,7 @@ export const Header = () => {
 
             <div className="flex justify-end items-center gap-4">
                 <AiOutlineMenu className="text-3xl lg:hidden cursor-pointer" onClick={openMenu} />
-                <button className="hidden lg:flex border px-8 py-3 rounded-md border-[#1DA1B3] text-[#1DA1B3] gap-2 items-center hover:bg-[#1DA1B3] cursor-pointer hover:text-white transition">
+                <button onClick={() => navigate('login')} className="hidden lg:flex border px-8 py-3 rounded-md border-[#1DA1B3] text-[#1DA1B3] gap-2 items-center hover:bg-[#1DA1B3] cursor-pointer hover:text-white transition">
                     <RxEnter className="text-xl mt-0.5" />
                     <span className="text-xl">Iniciar Sesión</span>
                 </button>
@@ -80,7 +80,7 @@ export const Header = () => {
                                     >Contacto</Link>
                                 </ul>
                                 <div className="flex flex-col gap-2 w-full">
-                                    <button className="px-4 py-3 border border-[#1DA1B3] text-start rounded-md text-[#1DA1B3] font-semibold">Iniciar sesion</button>
+                                    <Link to={'/login'} onClick={closeMenu} className="px-4 py-3 border border-[#1DA1B3] text-start rounded-md text-[#1DA1B3] font-semibold">Iniciar sesion</Link>
                                     <Link to={'/agendar'} onClick={closeMenu} className="px-4 py-3 border border-[#1DA1B3] text-start rounded-md bg-[#1DA1B3] text-white font-semibold">Agendar Cita</Link>
                                 </div>
                             </div>
