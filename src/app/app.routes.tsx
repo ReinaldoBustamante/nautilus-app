@@ -9,6 +9,8 @@ import { LoginPage } from "../auth/pages/LoginPage";
 import { PrivateRoutes } from "./app.privateRoutes";
 import { DashboardPage } from "../dashboard/pages/DashboardPage";
 import { DashboardLayout } from "../dashboard/dashboard.layout";
+import { PatientPage } from "../dashboard/pages/PatientsPage";
+import { SchedulePage } from "../dashboard/pages/SchedulePage";
 
 
 
@@ -48,6 +50,14 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 element: <DashboardPage />
+            },
+            {
+                path: 'patients',
+                element: <PatientPage />
+            },
+            {
+                path: 'schedule',
+                element: <SchedulePage />
             }
         ]
     }
