@@ -14,6 +14,7 @@ export const Agenda = () => {
     const {
         register,
         handleSubmit,
+        control,
         setValue,
         watch,
         formState: { errors },
@@ -45,21 +46,26 @@ export const Agenda = () => {
 
     const navigate = useNavigate()
 
-    const { mutate, isPending: isCreating } = useMutation({
+    const { mutate } = useMutation({
         mutationFn: createAppointment,
         onSuccess: () => {
+            sessionStorage.setItem('appointmentCreated', "true")
             navigate('/agendar/confirmation')
         },
         onError: () => {
+            sessionStorage.setItem('appointmentCreated', 'false')
             navigate('/agendar/error')
         },
     });
 
     const onSubmit = (data: any) => {
+        
         mutate({
             doctor_id: doctors[0].id,
             patient_name: data.name,
+            patient_lastname: data.lastname,
             patient_rut: data.rut.split('.').join('').split('-').join(''),
+            patient_birthday: new Date(data.birthday).toISOString(),
             patient_email: data.email,
             service_id: data.service,
             notes: data.notes.toLowerCase(),
@@ -71,7 +77,7 @@ export const Agenda = () => {
         });
     };
 
-    return <div className="py-8 px-4 flex flex-col gap-6 xl:px-32">
+    return <div className="py-8 px-4 flex flex-col gap-6 xl:px-32 pt-36">
         <div className="text-center grid gap-3">
             <h1 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-[#24364B] leading-tight">Agenda tu <span className="text-[#1DA1B3]">cita</span></h1>
             <p className="text-gray-700 text-lg">Selecciona fecha, horario y completa tus datos</p>
@@ -86,7 +92,7 @@ export const Agenda = () => {
                 <SelectServiceForm register={register} />
                 <SelectDateForm setValue={setValue} watch={watch} />
                 <SelectScheduleForm setValue={setValue} watch={watch} />
-                <ContactForm register={register} errors={errors} />
+                <ContactForm register={register} errors={errors} control={control} />
             </div>
 
             {/* Resumen: ocupa las 4 columnas restantes y se mantiene pequeño */}

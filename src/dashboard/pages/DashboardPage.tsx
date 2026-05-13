@@ -18,13 +18,18 @@ export type AppointmentsType = {
     patient: {
         id: string
         name: string
+        lastname: string
+        birthday: string
         rut: string
         phone_number: string
         email: string
         address: string
         created_at: Date
         updated_at: Date
-    }
+    },
+    service: {
+        name: string
+    },
     created_at: Date
     updated_at: Date
 }

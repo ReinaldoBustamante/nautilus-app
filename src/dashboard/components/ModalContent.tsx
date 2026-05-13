@@ -1,6 +1,8 @@
-import { CiChat2, CiLocationOn, CiMail, CiPhone, CiTimer } from "react-icons/ci"
+import { CiBullhorn, CiLocationOn, CiMail, CiPhone, CiTimer, CiUser } from "react-icons/ci"
 import { toTitleCase } from "../utils/toTitleCase"
 import type { AppointmentsType } from "../pages/DashboardPage"
+import { calculateAge } from "../utils/calculateAge"
+import { formatRut } from "../../nautilus/ui/Input"
 
 interface ModalContentProps {
     appointment: AppointmentsType
@@ -11,12 +13,15 @@ export const ModalContent = ({ appointment, selectedButton }: ModalContentProps)
     return <div >
         <header className="grid gap-3">
             <div className="flex justify-between items-center">
-                <p className="text-xs text-orange-400 border-orange-300 border bg-orange-100 px-3 py-0.5 rounded-xl">Pendiente</p>
+                <p className="text-xs text-orange-400 border-orange-300 border bg-orange-100 px-3 py-0.5 rounded-xl">{toTitleCase(appointment.status)}</p>
                 <p className="text-xs text-gray-600">Viernes, 24 de Abril 2026</p>
             </div>
             <div className="flex gap-4 items-center">
-                <span className="w-12 h-12 flex justify-center bg-[#1DA1B3] txt-white rounded-md items-center text-white">FS</span>
-                <p>{appointment.patient.name}</p>
+                <span className="w-12 h-12 flex justify-center bg-[#1DA1B3] txt-white rounded-md items-center text-white">{appointment.patient.name[0]}{appointment.patient.lastname[0]}</span>
+                <div className="grid">
+                    <p>{appointment.patient.name} {appointment.patient.lastname}</p>
+                    <p className="text-gray-600 text-sm">{calculateAge(appointment.patient.birthday)} años</p>
+                </div>
             </div>
             <div className="border-b -mx-4 py-1 border-gray-200"></div>
         </header>
@@ -38,7 +43,7 @@ export const ModalContent = ({ appointment, selectedButton }: ModalContentProps)
                 </div>
             </div>
             <div className="flex gap-2">
-                <CiChat2 className=" text-[#1DA1B3] text-2xl p-0.5 rounded-md" />
+                <CiBullhorn className=" text-[#1DA1B3] text-2xl p-0.5 rounded-md" />
                 <div>
                     <p className="text-gray-600 text-xs">MOTIVO DE CONSULTA</p>
                     <p className="text-md font-semi">{appointment.notes}</p>
@@ -56,6 +61,10 @@ export const ModalContent = ({ appointment, selectedButton }: ModalContentProps)
                 <div className="flex gap-2 items-center">
                     <CiPhone className="text-[#1DA1B3] text-2xl p-0.5 rounded-md" />
                     <p>+56 9 {appointment.patient.phone_number}</p>
+                </div>
+                <div className="flex gap-2 items-center">
+                    <CiUser className="text-[#1DA1B3] text-2xl p-0.5 rounded-md" />
+                    <p>{formatRut(appointment.patient.rut)}</p>
                 </div>
             </div>
 

@@ -33,7 +33,7 @@ export const AppointmentCard = ({ appointment }: AppointmentCardProps) => {
             <p className={`px-3 text-xs flex items-center rounded-lg ${statusStyle[appointment.status]}`}>{toTitleCase(appointment.status)}</p>
         </div>
         <div className="grid gap-1">
-            <p className={`font-semibold`}>{toTitleCase(appointment.patient.name)}</p>
+            <p className={`font-semibold`}>{toTitleCase(appointment.patient.name)} {toTitleCase(appointment.patient.lastname)}</p>
             <p className="text-sm text-gray-700">{appointment.notes}</p>
         </div>
         {

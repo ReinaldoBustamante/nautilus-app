@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { IoAlertCircleOutline } from "react-icons/io5"
+import { TitleSteps } from "./TitleSteps"
 
 export const SelectScheduleForm = ({ watch, setValue }: any) => {
 
@@ -12,7 +13,10 @@ export const SelectScheduleForm = ({ watch, setValue }: any) => {
     const { data: schedules } = useQuery({
         queryKey: ['schedules'],
         queryFn: () => fetch(`http://localhost:3000/doctors/${id}/schedules`).then(r => r.json()),
-        enabled: !!id
+        enabled: !!id,
+        select: (data) => data.filter(
+            (schedule: any) => schedule.is_available === true
+        )
     })
     const { data: occupiedSchedules } = useQuery({
         queryKey: ['occupied-schedules'],
@@ -41,24 +45,26 @@ export const SelectScheduleForm = ({ watch, setValue }: any) => {
         return Number(schedule.day_of_week) === dayOfWeek && !a[dateSelected]?.some(c => c == schedule.start_time)
     }) : [];
 
-    return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-3">
-        <div className="flex gap-2">
-            <span className="bg-[#1DA1B3] w-7 h-7 rounded-full text-center text-white flex items-center justify-center font-semibold">3</span>
-            <h2 className="text-lg font-semibold">Seleccione un horario</h2>
-        </div>
-        <p className="text-gray-700">Horarios disponibles para tu cita</p>
+    console.log(schedules)
+
+    return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-5">
+        <TitleSteps step="3" title="Seleccione un horario" description="Horarios disponibles para tu cita" />
         {
             dateSelected
                 ? schedulesFiltered.length > 0
-                    ? schedulesFiltered.map((schedule: any) => {
-                        return <div
-                            key={schedule.id}
-                            className={`py-2 text-lg rounded-md border-2 border-gray-200 ${scheduleSelected === schedule.start_time && 'bg-[#1DA1B3] text-white'}`}
-                            onClick={() => setValue("scheduleSelected", schedule.start_time)}
-                        >
-                            <p className="text-center">{schedule.start_time} - {schedule.end_time}</p>
-                        </div>
-                    })
+                    ? <div className="grid gap-2">
+                        {
+                            schedulesFiltered.map((schedule: any) => {
+                                return <div
+                                    key={schedule.id}
+                                    className={`py-2 text-lg rounded-md border-2 border-gray-200 ${scheduleSelected === schedule.start_time && 'bg-[#1DA1B3] text-white'}`}
+                                    onClick={() => setValue("scheduleSelected", schedule.start_time)}
+                                >
+                                    <p className="text-center text-md">{schedule.start_time}</p>
+                                </div>
+                            })
+                        }
+                    </div>
                     : <div className="bg-[#FFE2E2] p-4 rounded-md border-l-4 border-[#FB2C36] text-[#9F0712] font-semibold flex items-center gap-2">
                         <IoAlertCircleOutline className="text-xl" />
                         <p className="text-[#9F0712] font-semibold">No hay horarios disponibles</p>

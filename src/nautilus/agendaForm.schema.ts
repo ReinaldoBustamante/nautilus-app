@@ -4,10 +4,20 @@ export const userSchema = z.object({
   service: z.string().min(3, "El nombre debe tener al menos 3 caracteres"),
   dateSelected: z.string().min(1, "Debes seleccionar una fecha"),
   scheduleSelected: z.string().min(1, "Debe seleccionar un horario"),
-  name: z.string().min(2, "El nombre es obligatorio"),
+  name: z
+    .string()
+    .trim() // Elimina espacios automáticos a los extremos
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .regex(/^\S+$/, "No se permiten espacios en blanco"),
+  lastname: z
+    .string()
+    .trim()
+    .min(2, "El apellido es obligatorio")
+    .regex(/^\S+$/, "No se permiten espacios en blanco"),
   rut: z.string()
     .min(8, "RUT inválido")
     .max(12, "RUT demasiado largo"),
+  birthday: z.coerce.date({ message: "La fecha es obligatoria" }),
   email: z.string().email("Correo electrónico no válido"),
   phone_number: z.string()
     .min(8, "El teléfono debe tener 8 dígitos")

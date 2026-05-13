@@ -1,5 +1,6 @@
-import { CiLocationOn, CiMail, CiPhone, CiUser } from "react-icons/ci";
+import { CiCalendarDate, CiLocationOn, CiMail, CiPhone, CiUser } from "react-icons/ci";
 import { PiIdentificationCardLight, PiNotepadLight } from "react-icons/pi";
+
 
 export const formatRut = (value: string) => {
     const clean = value.replace(/[^0-9kK]/g, "");
@@ -15,6 +16,8 @@ export const formatRut = (value: string) => {
 
 export const icons = {
     name: CiUser,
+    lastname: CiUser,
+    birthday: CiCalendarDate,
     rut: PiIdentificationCardLight,
     email: CiMail,
     phone_number: CiPhone,
@@ -25,17 +28,18 @@ export const icons = {
 interface InputInterface {
     register: any,
     errors: any,
-    label: any,
-    id: 'name' | "rut" | "email" | "phone_number" | "address" | "notes"
+    placeholder: any,
+    id: 'name' | "rut" | "email" | "phone_number" | "address" | "notes" | "lastname" | "birthday"
 
 }
 
-export const Input = ({ register, errors, label, id }: InputInterface) => {
+export const Input = ({ register, errors, placeholder, id }: InputInterface) => { // Agregamos 'control'
     const Icon = icons[id];
 
     const isTextarea = id === "notes";
     const isPhone = id === "phone_number";
     const isAddress = id === "address";
+    const isDate = id === "birthday"
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (id === "rut") {
@@ -45,59 +49,61 @@ export const Input = ({ register, errors, label, id }: InputInterface) => {
         }
     };
 
-    const { onChange, ...rest } = register(id);
-
     return (
         <div className="w-full">
             <div className="relative">
                 {/* ICONO */}
-                <div className="absolute left-3 top-4 text-gray-400">
+                <div className="absolute left-3 top-2.75 text-gray-400 z-10">
                     <Icon size={20} />
                 </div>
 
-                {/* INPUT NORMAL */}
-                {!isTextarea && (
+                {/* LÓGICA DE RENDERIZADO */}
+                {isTextarea && (
+                    <textarea
+                        {...register(id)}
+                        placeholder={placeholder}
+                        rows={4}
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-xl focus:outline-none resize-none placeholder:text-sm"
+                    />
+                )}
+                {!isTextarea && !isDate && (
                     <div className="flex items-center">
-                        {isPhone && (
-                            <span className="absolute left-10 text-gray-500 text-sm">
-                                +569
-                            </span>
-                        )}
-
-                        {isAddress && (
-                            <span className="absolute left-10 text-gray-500 text-sm">
-                                Valdivia,
-                            </span>
-                        )}
+                        {isPhone && <span className="absolute left-10 font-semibold text-gray-500 text-sm">+569</span>}
+                        {isAddress && <span className="absolute left-9 font-semibold text-gray-500 text-sm">Valdivia</span>}
 
                         {(isPhone || isAddress) && (
-                            <span className="absolute left-23.75 text-gray-300">
-                                |
-                            </span>
+                            <span className="absolute left-23.75 text-gray-300">|</span>
                         )}
 
                         <input
                             type="text"
-                            {...rest}
-                            placeholder={label}
+                            {...register(id)}
+                            placeholder={placeholder}
                             onChange={(e) => {
-                                handleChange(e); // tu lógica (RUT)
-                                onChange(e);     // 🔥 RHF actualiza el estado
+                                handleChange(e);
+                                register(id).onChange(e);
                             }}
-                            className={`w-full py-3 pr-4 border border-gray-300 rounded-xl focus:outline-none
+                            className={`w-full py-2 pr-4 border border-gray-300 rounded-xl focus:outline-none placeholder:text-sm
                             ${isPhone || isAddress ? "pl-27.5" : "pl-10"}`}
                         />
                     </div>
                 )}
-
-                {isTextarea && (
-                    <textarea
-                        {...register(id)}
-                        placeholder={label}
-                        rows={4}
-                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl  focus:outline-none resize-none"
-                    />
-                )}
+                {
+                    isDate && (
+                        <div className="flex items-center">
+                            <input
+                                type="date"
+                                {...register(id)}
+                                onChange={(e) => {
+                                    handleChange(e);
+                                    register(id).onChange(e);
+                                }}
+                                className={`w-full py-2 pr-4 border border-gray-300 rounded-xl focus:outline-none
+                            ${isPhone || isAddress ? "pl-27.5" : "pl-10"}`}
+                            />
+                        </div>
+                    )
+                }
             </div>
 
             {/* ERROR */}

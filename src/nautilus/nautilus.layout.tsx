@@ -75,7 +75,7 @@ export const NautilusLayout = () => {
         <MobileMenuContext.Provider value={{ isOpen, openMenu, closeMenu }}>
             <div className="min-h-screen flex flex-col">
                 <Header />
-                <div className="pt-26 lg:pt-30 flex-1">
+                <div className="flex-1">
                     <ScrollToTop />
                     <Outlet />
                 </div>

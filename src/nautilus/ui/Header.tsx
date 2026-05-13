@@ -11,7 +11,7 @@ export const Header = () => {
     const { isOpen, openMenu, closeMenu } = useMobileMenu()
     const navigate = useNavigate()
     return <>
-        <header className="grid grid-cols-2 lg:grid-cols-3 items-center px-4 py-6 md:px-8 lg:px-16 xl:px-32 shadow-sm bg-[#FAFBFC] fixed z-999 w-full">
+        <header className="grid grid-cols-2 lg:grid-cols-3 items-center p-4 md:px-8 lg:px-16 xl:px-32 shadow-sm bg-[#FAFBFC] fixed z-999 w-full">
             <div className="flex items-center">
                 <Link to={'/'}>
                     <img
@@ -30,21 +30,21 @@ export const Header = () => {
             </div>
             <ul className="hidden lg:flex justify-center gap-8 2xl:gap-16">
                 <Link to="/?section=home" className="font-semibold cursor-pointer hover:text-[#1DA1B3] transition">
-                    <p className={`text-xl ${sectionSelected === 'home' && 'text-[#1DA1B3]'}`}>Inicio</p>
+                    <p className={`text-lg ${sectionSelected === 'home' && 'text-[#1DA1B3]'}`}>Inicio</p>
                 </Link>
                 <Link to="/?section=service" className="font-semibold cursor-pointer hover:text-[#1DA1B3] transition">
-                    <p className={`text-xl ${sectionSelected === 'service' && 'text-[#1DA1B3]'}`}>Servicios</p>
+                    <p className={`text-lg ${sectionSelected === 'service' && 'text-[#1DA1B3]'}`}>Servicios</p>
                 </Link>
                 <Link to="/?section=contact" className="font-semibold cursor-pointer hover:text-[#1DA1B3] transition">
-                    <p className={`text-xl ${sectionSelected === 'contact' && 'text-[#1DA1B3]'}`}>Contacto</p>
+                    <p className={`text-lg ${sectionSelected === 'contact' && 'text-[#1DA1B3]'}`}>Contacto</p>
                 </Link>
             </ul>
 
             <div className="flex justify-end items-center gap-4">
                 <AiOutlineMenu className="text-3xl lg:hidden cursor-pointer" onClick={openMenu} />
-                <button onClick={() => navigate('login')} className="hidden lg:flex border px-8 py-3 rounded-md border-[#1DA1B3] text-[#1DA1B3] gap-2 items-center hover:bg-[#1DA1B3] cursor-pointer hover:text-white transition">
-                    <RxEnter className="text-xl mt-0.5" />
-                    <span className="text-xl">Iniciar Sesión</span>
+                <button onClick={() => navigate('login')} className="hidden lg:flex border px-4 py-2 rounded-lg text-white bg-[#1DA0B1] gap-2 items-center hover:bg-[#1DA1B3] cursor-pointer hover:text-white transition">
+                    <RxEnter className="text-lg mt-0.5" />
+                    <span className="text-lg ">Iniciar Sesión</span>
                 </button>
             </div>
         </header>
@@ -80,8 +80,8 @@ export const Header = () => {
                                     >Contacto</Link>
                                 </ul>
                                 <div className="flex flex-col gap-2 w-full">
-                                    <Link to={'/login'} onClick={closeMenu} className="px-4 py-3 border border-[#1DA1B3] text-start rounded-md text-[#1DA1B3] font-semibold">Iniciar sesion</Link>
-                                    <Link to={'/agendar'} onClick={closeMenu} className="px-4 py-3 border border-[#1DA1B3] text-start rounded-md bg-[#1DA1B3] text-white font-semibold">Agendar Cita</Link>
+                                    <Link to={'/login'} onClick={closeMenu} className="px-4 py-2 border border-[#1DA1B3] text-start rounded-md text-[#1DA1B3] font-semibold">Iniciar sesion</Link>
+                                    <Link to={'/agendar'} onClick={closeMenu} className="px-4 py-2 border border-[#1DA1B3] text-start rounded-md bg-[#1DA1B3] text-white font-semibold">Agendar Cita</Link>
                                 </div>
                             </div>
                         </motion.div>

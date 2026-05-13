@@ -1,11 +1,14 @@
 import { useSection } from "../../context/Section.context"
 import { contactItems } from "../../data/contacts"
+import { TitleSection } from "./TitleSection"
 
 export const Contact = () => {
     const { contactRef } = useSection()
-    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center" ref={contactRef}>
-        <h2 className="text-2xl font-bold 2xl:text-4xl text-[#172A45]">Contactanos</h2>
-        <p className="text-lg leading-relaxed text-gray-700 2xl:text-2xl">Estamos aquí para ayudarte. Comunícate con nosotros por cualquiera de estos medios.</p>
+    return <section className="flex flex-col gap-12 md:text-center" ref={contactRef}>
+        <TitleSection 
+            title="Contactanos"
+            description="Estamos aquí para ayudarte. Comunícate con nosotros por cualquiera de estos medios."
+        />
         <div className="grid md:grid-cols-2 2xl:grid-cols-4 gap-8">
             {
                 contactItems.map(contact => {
@@ -13,8 +16,8 @@ export const Contact = () => {
                         <div className="inline-flex items-center justify-center bg-[#1DA1B3] p-2 text-white rounded-md mx-auto">
                             {contact.icon}
                         </div>
-                        <h3 className="text-lg font-semibold 2xl:text-2xl">{contact.title}</h3>
-                        <p className="text-gray-700 text-md 2xl:text-xl">{contact.description}</p>
+                        <h3 className="text-lg font-semibold xl:text-xl 2xl:text-2xl text-[#163B56]">{contact.title}</h3>
+                        <p className="text-gray-700 text-md xl:text-lg 2xl:text-xl">{contact.description}</p>
                     </div>
                 })
             }

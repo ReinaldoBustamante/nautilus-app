@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from "react-router"
+import { NavLink, Outlet } from "react-router"
 import { Header } from "./ui/Header"
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -87,7 +87,7 @@ export const DashboardLayout = () => {
                                             </NavLink>
                                         </ul>
                                     </div>
-                                    <button className="bg-red-400 py-1 rounded-md text-white mt-auto" onClick={() => logoutMutation.mutate()}>Cerrar Sesion</button>
+                                    <button className="bg-red-400 py-2 rounded-md text-white mt-auto" onClick={() => logoutMutation.mutate()}>Cerrar Sesion</button>
                                 </div>
                             </motion.div>
                         </>

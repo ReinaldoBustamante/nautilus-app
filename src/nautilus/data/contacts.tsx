@@ -11,15 +11,15 @@ export const contactItems = [
     },
     {
         id: 2,
-        icon: <CiGlobe className="text-4xl 2xl:text-6xl" />,
-        title: "Página Web",
-        description: "www.centronautilus.cl"
-    },
-    {
-        id: 3,
         icon: <HiOutlineMail className="text-4xl 2xl:text-6xl" />,
         title: "Correo electronico",
         description: "nautilus.valdivia@gmail.com"
+    },
+    {
+        id: 3,
+        icon: <CiGlobe className="text-4xl 2xl:text-6xl" />,
+        title: "Página Web",
+        description: "www.centronautilus.cl"
     },
     {
         id: 4,

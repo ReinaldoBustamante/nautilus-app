@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from "framer-motion"
 import type { AppointmentsType } from "../pages/DashboardPage"
 import { ModalContent } from "./ModalContent"
 import { useState, useRef, useLayoutEffect } from "react"
+import { useMutation } from "@tanstack/react-query"
+import { nautilusApi } from "../../api/api.nautilus"
+import { queryClient } from "../../app/clientQuery"
 
 interface ModalProps {
     toggleModal: () => void
@@ -22,31 +25,31 @@ export const Modal = ({ toggleModal, appointment, isOpen }: ModalProps) => {
         }
     }, [buttonSelected])
 
+    const { mutate: statusMutate } = useMutation({
+        mutationFn: ({ id, status, comment }: { id: string; status: string, comment?: string }) =>
+            nautilusApi.patch(`/appointments/${id}`, { status,  ...(comment && { doctor_comment: comment }) }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["appointments"] })
+            queryClient.invalidateQueries({ queryKey: ["summary"] })
+        },
+    })
     const [comment, setComment] = useState('')
+
     const acceptAppointment = () => {
-        console.log({
-            ...appointment,
-            status: 'ACCEPTED'
-        })
+        statusMutate({ id: appointment.id, status: 'ACCEPTED' })
         toggleModal()
     }
 
     const cancelAppointment = () => {
-        console.log({
-            ...appointment,
-            status: 'CANCELLED'
-        })
+        statusMutate({ id: appointment.id, status: 'CANCELLED' })
         toggleModal()
     }
 
     const completeAppointment = (comment: string) => {
-        console.log({
-            ...appointment,
-            doctor_comment: comment,
-            status: 'COMPLETED'
-        })
+        statusMutate({ id: appointment.id, status: 'COMPLETED', comment: comment })
         toggleModal()
     }
+
     return createPortal(
         <AnimatePresence>
             {isOpen && (

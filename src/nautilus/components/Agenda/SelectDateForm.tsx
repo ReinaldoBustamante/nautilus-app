@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { GrNext, GrPrevious } from "react-icons/gr"
+import { TitleSteps } from "./TitleSteps"
 
 export const SelectDateForm = ({ setValue, watch }: any) => {
 
@@ -37,12 +38,8 @@ export const SelectDateForm = ({ setValue, watch }: any) => {
 
 
 
-    return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-3">
-        <div className="flex gap-2">
-            <span className="bg-[#1DA1B3] w-7 h-7 rounded-full text-center text-white flex items-center justify-center font-semibold">2</span>
-            <h2 className="text-lg font-semibold">Seleccione una fecha</h2>
-        </div>
-        <p className="text-gray-700">Elige el dia que prefieras</p>
+    return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-5">
+        <TitleSteps step="2" title="Seleccione una fecha" description="Elige el dia que prefieras" />
         <div className="flex gap-2 justify-between items-center mt-2">
             <GrPrevious onClick={() => { if (page > 1) setPage(page - 1) }} className="text-xl" />
             <p>{monthNames[Number(dates?.at(-1)?.month)]} {dates?.at(-1)?.year}</p>
@@ -54,13 +51,13 @@ export const SelectDateForm = ({ setValue, watch }: any) => {
                     const dateCompose = `${date.year}-${(Number(date.month) + 1).toString().padStart(2, '0')}-${date.day}`
                     return <div
                         key={`${date.day}-${date.month}-${date.year}`}
-                        className={`text-center px-2 py-4 border-2 border-gray-200 flex-1 rounded-md ${dateCompose === watch("dateSelected") && 'bg-[#1DA1B3] border-[#1DA1B3] text-white'}`}
+                        className={`flex flex-col items-center py-4 justify-center border-2 border-gray-200 flex-1 rounded-xl ${dateCompose === watch("dateSelected") && 'bg-[#1DA1B3] border-[#1DA1B3] text-white'}`}
                         onClick={() => {
                             setValue("scheduleSelected", "")
                             setValue("dateSelected", dateCompose, { shouldValidate: true })
                         }}
                     >
-                        <p>{dayNames[date.dayOfWeek]}</p>
+                        <p className="text-sm">{dayNames[date.dayOfWeek]}</p>
                         <p className="text-2xl font-semibold">{date.day}</p>
 
                     </div>

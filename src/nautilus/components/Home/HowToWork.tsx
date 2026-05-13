@@ -1,21 +1,24 @@
 import { steps } from "../../data/steps"
+import { TitleSection } from "./TitleSection";
 
 export const HowToWork = () => {
 
 
-    return <section className="flex flex-col gap-4 2xl:gap-8 md:text-center">
-        <h2 className="text-2xl font-bold 2xl:text-4xl text-[#172A45]">¿Como funciona?</h2>
-        <p className="text-lg leading-relaxed text-gray-700 2xl:text-2xl">Agendar tu cita a domicilio es muy sencillo</p>
-        <div className="grid grid-cols-1 gap-8 2xl:grid-cols-4 md:mt-2">
+    return <section className="flex flex-col gap-12 md:text-center">
+        <TitleSection
+            title="¿Como funciona?"
+            description="Agendar tu cita a domicilio es muy sencillo"
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8 2xl:grid-cols-4 md:mt-2 lg:mt-6">
             {steps.map((step) => {
                 return (
-                    <div key={step.id} className="grid grid-rows-[auto_auto_1fr] gap-3 text-center">
-                        <p className="text-4xl font-bold text-[#1DA1B3] 2xl:text-6xl">{step.step}</p>
-                        <div>
-                            <h3 className="text-lg font-semibold flex items-center justify-center min-h-12 2xl:text-2xl">
+                    <div key={step.id} className="items-center border border-gray-100 bg-[#F7FDFF] shadow-md rounded-md pb-8 pt-12 relative">
+                        <p className="absolute shadow-md -top-6 left-1/2 -translate-x-1/2 bg-[#1DA1B3] w-12 h-12 rounded-full text-xl font-bold text-white flex items-center justify-center">{step.step}</p>
+                        <div className="flex flex-col items-center gap-4">
+                            <h3 className="text-lg font-semibold xl:text-xl 2xl:text-2xl text-center text-[#163B56]">
                                 {step.title}
                             </h3>
-                            <p className="text-gray-700 text-md 2xl:text-xl">
+                            <p className="text-gray-700 text-md xl:text-lg 2xl:text-xl w-58 text-center ">
                                 {step.description}
                             </p>
                         </div>
