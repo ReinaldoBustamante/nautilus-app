@@ -2,17 +2,26 @@ import { useQuery } from "@tanstack/react-query"
 
 import { IoAlertCircleOutline } from "react-icons/io5"
 import { TitleSteps } from "./TitleSteps"
+import { nautilusApi } from "../../../api/api.nautilus"
 
 export const SelectScheduleForm = ({ watch, setValue }: any) => {
 
     const { data: doctors } = useQuery({
         queryKey: ['doctors'],
-        queryFn: () => fetch('http://localhost:3000/doctors').then(r => r.json()),
+        queryFn: async () => {
+            const response = await nautilusApi.get(`/doctors`)
+            return response.data
+        },
     })
+
     const id = doctors ? doctors[0].id : ''
+
     const { data: schedules } = useQuery({
         queryKey: ['schedules'],
-        queryFn: () => fetch(`http://localhost:3000/doctors/${id}/schedules`).then(r => r.json()),
+        queryFn: async () => {
+            const response = await nautilusApi.get(`/doctors/${id}/schedules`)
+            return response.data
+        },
         enabled: !!id,
         select: (data) => data.filter(
             (schedule: any) => schedule.is_available === true
@@ -20,7 +29,10 @@ export const SelectScheduleForm = ({ watch, setValue }: any) => {
     })
     const { data: occupiedSchedules } = useQuery({
         queryKey: ['occupied-schedules'],
-        queryFn: () => fetch(`http://localhost:3000/doctors/${id}/occupied-schedules`).then(r => r.json()),
+        queryFn: async () => {
+            const response = await nautilusApi.get(`/doctors/${id}/occupiedSchedules`)
+            return response.data
+        },
         enabled: !!id
     })
     const dateSelected = watch('dateSelected')

@@ -8,6 +8,7 @@ import { ContactForm } from "../components/Agenda/ContactForm";
 import { ResumeAgenda } from "../components/Agenda/ResumeAgenda";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import { nautilusApi } from "../../api/api.nautilus";
 
 
 export const Agenda = () => {
@@ -25,23 +26,15 @@ export const Agenda = () => {
 
     const { data: doctors, isPending } = useQuery({
         queryKey: ['doctors'],
-        queryFn: () => fetch('http://localhost:3000/doctors').then(r => r.json()),
+        queryFn: async () => {
+            const response = await nautilusApi.get(`/doctors`)
+            return response.data
+        },
     })
 
     const createAppointment = async (data: any) => {
-        const res = await fetch("http://localhost:3000/appointments", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        });
-
-        if (!res.ok) {
-            throw new Error("Error al crear la cita");
-        }
-
-        return res.json();
+        const res = await nautilusApi.post('/appointments', data)
+        return res.data;
     };
 
     const navigate = useNavigate()
@@ -59,7 +52,7 @@ export const Agenda = () => {
     });
 
     const onSubmit = (data: any) => {
-        
+
         mutate({
             doctor_id: doctors[0].id,
             patient_name: data.name,
