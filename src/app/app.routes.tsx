@@ -1,17 +1,21 @@
 
 import { createBrowserRouter } from "react-router";
-import { HomePage } from "../nautilus/pages/HomePage";
-import { Agenda } from "../nautilus/pages/AgendaPage";
-import { NautilusLayout } from "../nautilus/nautilus.layout";
-import { ConfirmAgenda } from "../nautilus/components/Agenda/ConfirmAgenda";
-import { ErrorAgenda } from "../nautilus/components/Agenda/ErrorAgenda";
-import { LoginPage } from "../auth/pages/LoginPage";
-import { PrivateRoutes } from "./app.privateRoutes";
-import { DashboardPage } from "../dashboard/pages/DashboardPage";
-import { DashboardLayout } from "../dashboard/dashboard.layout";
-import { PatientPage } from "../dashboard/pages/PatientsPage";
-import { SchedulePage } from "../dashboard/pages/SchedulePage";
+import { lazy } from "react";
 
+
+const Agenda = lazy(() => import("../nautilus/pages/AgendaPage"))
+const ConfirmAgenda = lazy(() => import("../nautilus/components/Agenda/ConfirmAgenda"))
+const ErrorAgenda = lazy(() => import("../nautilus/components/Agenda/ErrorAgenda"))
+const LoginPage = lazy(() => import("../auth/pages/LoginPage")) 
+const PrivateRoutes = lazy(() => import("./app.privateRoutes")) 
+const DashboardPage = lazy(() => import("../dashboard/pages/DashboardPage")) 
+const DashboardLayout = lazy(() => import("../dashboard/dashboard.layout"))
+const PatientPage = lazy(() => import("../dashboard/pages/PatientsPage"))
+const SchedulePage = lazy(() => import("../dashboard/pages/SchedulePage")) 
+
+
+const HomePage = lazy(() => import("../nautilus/pages/HomePage"));
+const NautilusLayout = lazy(() => import("../nautilus/nautilus.layout"))
 
 
 export const router = createBrowserRouter([

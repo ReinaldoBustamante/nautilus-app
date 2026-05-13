@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import { MobileMenuContext } from "./context/MobileMenu.context"
 import { ScrollToTop } from "../app/ScrollToTop"
 
-export const NautilusLayout = () => {
+const NautilusLayout = () => {
     const homeRef = useRef<HTMLDivElement>(null)
     const serviceRef = useRef<HTMLDivElement>(null)
     const contactRef = useRef<HTMLDivElement>(null)
@@ -85,3 +85,5 @@ export const NautilusLayout = () => {
         </MobileMenuContext.Provider>
     </SectionsContext.Provider>
 }
+
+export default NautilusLayout

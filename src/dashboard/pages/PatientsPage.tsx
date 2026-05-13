@@ -17,7 +17,7 @@ export type Patient = {
     appointmentsCount: 8
 }
 
-export const PatientPage = () => {
+const PatientPage = () => {
 
 
 
@@ -62,3 +62,5 @@ export const PatientPage = () => {
         </div>
     </div>
 }
+
+export default PatientPage

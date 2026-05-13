@@ -7,8 +7,7 @@ interface Props {
     children: ReactNode;
     allowedRole: 'ADMIN' | 'DOCTOR'; 
 }
-
-export const PrivateRoutes = ({ children, allowedRole }: Props) => {
+const PrivateRoutes = ({ children, allowedRole }: Props) => {
     const isAuthenticated = useStore((state) => state.isAuthenticated);
     const user = useStore((state) => state.user);
     if (!isAuthenticated) return <Navigate to="/login" />
@@ -17,3 +16,5 @@ export const PrivateRoutes = ({ children, allowedRole }: Props) => {
     }
     return children
 }
+
+export default PrivateRoutes

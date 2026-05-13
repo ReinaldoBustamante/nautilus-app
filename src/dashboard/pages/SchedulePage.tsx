@@ -4,9 +4,7 @@ import { useMutation } from "@tanstack/react-query"
 import { nautilusApi } from "../../api/api.nautilus"
 import { queryClient } from "../../app/clientQuery"
 
-export const SchedulePage = () => {
-
-
+const SchedulePage = () => {
 
     const days = [
         { day: 'Lunes', day_of_week: 1, label: 'L' },
@@ -93,3 +91,4 @@ export const SchedulePage = () => {
         </div>
     </div>
 }
+export default SchedulePage

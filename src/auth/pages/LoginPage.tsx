@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useStore } from "../../app/app.store";
 
 
-export const LoginPage = () => {
+const LoginPage = () => {
 
     const navigate = useNavigate();
     const isAuthenticated = useStore((state) => state.isAuthenticated);
@@ -42,3 +42,5 @@ export const LoginPage = () => {
         </div>
     </div>
 }
+
+export default LoginPage

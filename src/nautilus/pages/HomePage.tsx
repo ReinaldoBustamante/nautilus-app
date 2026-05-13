@@ -4,7 +4,7 @@ import { Hero } from "../components/Home/Hero";
 import { HowToWork } from "../components/Home/HowToWork";
 import { Services } from "../components/Home/Services";
 
-export const HomePage = () => {
+const HomePage = () => {
 
     
     return <>
@@ -17,3 +17,5 @@ export const HomePage = () => {
         </div>
         </>
 };
+
+export default HomePage

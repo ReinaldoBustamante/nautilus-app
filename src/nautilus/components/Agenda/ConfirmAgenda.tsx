@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { Link, useNavigate } from "react-router";
 
-export const ConfirmAgenda = () => {
+const ConfirmAgenda = () => {
 
     const appointmentCreated = sessionStorage.getItem("appointmentCreated");
     const navigate = useNavigate()
@@ -28,3 +28,4 @@ export const ConfirmAgenda = () => {
         <Link to={'/'} className="w-full rounded-md py-2 bg-[#1DA0B1] text-white text-center">Volver al inicio</Link>
     </div >
 }
+export default ConfirmAgenda

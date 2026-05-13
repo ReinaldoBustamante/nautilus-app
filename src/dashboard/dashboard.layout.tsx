@@ -6,7 +6,7 @@ import { useStore } from "../app/app.store"
 import { useMutation } from "@tanstack/react-query"
 import { nautilusApi } from "../api/api.nautilus"
 
-export const DashboardLayout = () => {
+const DashboardLayout = () => {
     const [isSideMenuActive, setIsSideMenuActive] = useState(false)
     const toggleSideMenu = () => setIsSideMenuActive(!isSideMenuActive)
     const setLogout = useStore((state) => state.setLogout);
@@ -149,3 +149,5 @@ export const DashboardLayout = () => {
         </div>
     )
 }
+
+export default DashboardLayout

@@ -34,7 +34,7 @@ export type AppointmentsType = {
     updated_at: Date
 }
 
-export const DashboardPage = () => {
+const DashboardPage = () => {
 
     const {
         calendarDays,
@@ -83,3 +83,5 @@ export const DashboardPage = () => {
         />
     </div>
 }
+
+export default DashboardPage

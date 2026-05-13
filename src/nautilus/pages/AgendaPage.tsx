@@ -11,7 +11,7 @@ import { useNavigate } from "react-router";
 import { nautilusApi } from "../../api/api.nautilus";
 
 
-export const Agenda = () => {
+const Agenda = () => {
     const {
         register,
         handleSubmit,
@@ -95,3 +95,5 @@ export const Agenda = () => {
         </form>
     </div>
 }
+
+export default Agenda
