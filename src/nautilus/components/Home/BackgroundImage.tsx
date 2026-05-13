@@ -7,8 +7,6 @@ export const BackgroundImage = () => {
             <img
                 src="/images/foto_hero.webp"
                 alt="Atención médica"
-                fetchPriority="high" // Indica al navegador que esta imagen es prioritaria
-                loading="eager"      // No esperar al scroll
                 className="h-full w-full object-cover object-[70%_center]"
             />
         </div>
