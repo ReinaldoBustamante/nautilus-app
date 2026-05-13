@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useSearchParams } from "react-router"
 import { TitleSteps } from "./TitleSteps"
+import { nautilusApi } from "../../../api/api.nautilus"
 
 
 export type Service = { id: string, code: string, name: string, description: string, price: number, is_active: boolean, created_at: Date | null, updated_at: Date | null }
@@ -12,7 +13,10 @@ export const SelectServiceForm = ({ register }: any) => {
 
     const { data: services, isPending } = useQuery({
         queryKey: ['services'],
-        queryFn: () => fetch('http://localhost:3000/services').then(r => r.json()),
+        queryFn: async () => {
+            const response = await nautilusApi.get('/services')
+            return response.data
+        },
     })
 
     return <div className="w-full bg-white rounded-md border border-gray-200 px-4 py-6 grid gap-5">

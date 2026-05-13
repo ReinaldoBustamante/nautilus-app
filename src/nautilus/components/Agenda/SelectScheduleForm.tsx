@@ -30,7 +30,7 @@ export const SelectScheduleForm = ({ watch, setValue }: any) => {
     const { data: occupiedSchedules } = useQuery({
         queryKey: ['occupied-schedules'],
         queryFn: async () => {
-            const response = await nautilusApi.get(`/doctors/${id}/occupiedSchedules`)
+            const response = await nautilusApi.get(`/doctors/${id}/occupied-schedules`)
             return response.data
         },
         enabled: !!id
