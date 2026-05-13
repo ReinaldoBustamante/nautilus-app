@@ -1,6 +1,8 @@
 
 import { createBrowserRouter } from "react-router";
 import { lazy } from "react";
+import { NautilusLayout } from "../nautilus/nautilus.layout";
+import { HomePage } from "../nautilus/pages/HomePage";
 
 
 const Agenda = lazy(() => import("../nautilus/pages/AgendaPage"))
@@ -14,8 +16,6 @@ const PatientPage = lazy(() => import("../dashboard/pages/PatientsPage"))
 const SchedulePage = lazy(() => import("../dashboard/pages/SchedulePage")) 
 
 
-const HomePage = lazy(() => import("../nautilus/pages/HomePage"));
-const NautilusLayout = lazy(() => import("../nautilus/nautilus.layout"))
 
 
 export const router = createBrowserRouter([

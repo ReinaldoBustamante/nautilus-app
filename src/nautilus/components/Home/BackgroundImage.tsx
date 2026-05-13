@@ -3,9 +3,12 @@ export const BackgroundImage = () => {
         <div
             className="h-full w-full mask-[linear-gradient(to_right,transparent_0%,black_70%)] "
         >
+     
             <img
                 src="/images/foto_hero.webp"
                 alt="Atención médica"
+                fetchPriority="high" // Indica al navegador que esta imagen es prioritaria
+                loading="eager"      // No esperar al scroll
                 className="h-full w-full object-cover object-[70%_center]"
             />
         </div>
